@@ -18,7 +18,3 @@ Habilita la depuración ADB en el dispositivo, ingresa su IP y pulsa **Conectar*
 ## Desarrollo
 
 Con Node.js instalado, abre la carpeta en VS Code y pulsa F5. El servidor ejecuta ADB desde el equipo en el que se inicia, que debe poder alcanzar el dispositivo en el puerto 5555.
-
-## Docker
-
-Ejecuta `docker compose up -d --build` y abre http://localhost:8080 en el equipo que ejecuta Docker. El servicio está limitado a localhost.
