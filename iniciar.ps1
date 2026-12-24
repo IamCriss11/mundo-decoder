@@ -20,7 +20,14 @@ try {
         $download = Join-Path $runtimeDir 'node.download'
         try {
             Invoke-WebRequest -UseBasicParsing ($base + '/win-x64/node.exe') -OutFile $download
-            $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $download).Hash
+            $stream = [System.IO.File]::OpenRead($download)
+            $sha256 = [System.Security.Cryptography.SHA256]::Create()
+            try {
+                $actual = ([System.BitConverter]::ToString($sha256.ComputeHash($stream))).Replace('-', '')
+            } finally {
+                $sha256.Dispose()
+                $stream.Dispose()
+            }
             if ($actual -ne $match.Groups[1].Value) { throw 'La verificación de Node.js falló.' }
             Move-Item -LiteralPath $download -Destination $nodePath -Force
         } finally {
