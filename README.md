@@ -1,20 +1,30 @@
 # Mundo Decoder
 
-Aplicación local para leer el contenido de códigos QR y administrar un dispositivo Android por ADB.
+Aplicación local para leer el contenido de códigos QR y administrar un dispositivo Android por ADB. El lector muestra el contenido del código. Cuando contiene texto UTF-8 codificado en Base64, también muestra ese texto decodificado.
 
-## Inicio con un clic en Windows
+## Inicio en Windows
 
-1. Descarga el repositorio con **Code → Download ZIP** y extrae toda la carpeta.
-2. Haz doble clic en **Abrir Mundo Decoder.cmd**.
-3. En el primer inicio, permite la descarga de Node.js desde nodejs.org. La aplicación verifica la descarga y la guarda dentro de la carpeta del proyecto.
-4. El navegador se abrirá automáticamente. Mantén abierta la ventana de Mundo Decoder mientras la uses.
+1. En GitHub, selecciona **Code → Download ZIP** y descarga el proyecto.
+2. Extrae todos los archivos del ZIP en una carpeta.
+3. Haz doble clic en **Abrir Mundo Decoder.cmd**.
+4. Mantén abierta la ventana de consola mientras uses la aplicación. El navegador se abrirá automáticamente.
 
-Necesitas Windows de 64 bits y conexión a Internet durante el primer inicio. El repositorio incluye ADB y las bibliotecas de la interfaz. La cámara necesita permiso del navegador.
+Se necesita Windows de 64 bits. En el primer inicio se requiere Internet para descargar Node.js desde nodejs.org. El lanzador comprueba el archivo descargado y lo guarda en la carpeta local `.runtime`. ADB y las bibliotecas de la interfaz están incluidos en el proyecto.
 
-## Android y ADB
+## Leer un QR
 
-Habilita la depuración ADB en el dispositivo, ingresa su IP y pulsa **Conectar**. Acepta la autorización en el dispositivo si aparece. Al confirmar **Eliminar apps**, se ejecutan los ocho comandos para el usuario 0 y se comprueba el resultado. Cuando la verificación finaliza correctamente, puedes elegir si reiniciar el dispositivo.
+Elige el modelo y después selecciona **Escanear QR** para usar la cámara, o **Texto del QR** para pegar su contenido. Para escanear, el equipo necesita una cámara disponible y debes conceder permiso al navegador. El QR se procesa en el equipo local.
+
+Si la cámara no se abre, comprueba que esté conectada y disponible, y revisa los permisos de cámara de Windows y del navegador. También puedes pegar el texto del QR.
+
+## Administrar Android por ADB
+
+El dispositivo debe tener la depuración ADB habilitada y ser accesible desde el equipo que ejecuta Mundo Decoder por el puerto TCP 5555. Ingresa su IP, pulsa **Conectar** y acepta la autorización en el Android si aparece.
+
+Al confirmar **Eliminar apps**, se ejecutan los ocho comandos para el usuario 0. El registro muestra las respuestas y verifica si los paquetes siguen instalados para ese usuario. Si la verificación termina correctamente, puedes elegir si reiniciar el dispositivo.
+
+**Limitación conocida:** ADB puede conservar un dispositivo en su lista aunque ya no responda. En ese caso, la aplicación puede mostrar «Conectado» después de que la conexión haya agotado el tiempo de espera. Revisa el registro ADB y la conectividad del dispositivo si esto ocurre.
 
 ## Desarrollo
 
-Con Node.js instalado, abre la carpeta en VS Code y pulsa F5. El servidor ejecuta ADB desde el equipo en el que se inicia, que debe poder alcanzar el dispositivo en el puerto 5555.
+Con Node.js instalado, abre la carpeta en VS Code y pulsa **F5**. Para detener el servidor, pulsa **Shift+F5**.
